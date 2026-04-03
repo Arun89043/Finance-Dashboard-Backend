@@ -1,0 +1,336 @@
+# 💰 Finance Dashboard Backend
+
+## 📌 Project Overview
+
+This project is a backend system for a **Finance Dashboard** where users can manage financial records based on their roles.
+
+The system provides APIs for:
+
+* User management
+* Financial records management
+* Data filtering
+* Dashboard analytics
+
+---
+
+## 🚀 Tech Stack
+
+* Node.js
+* Express.js
+* MongoDB (Mongoose)
+* REST API
+
+---
+
+## 📁 Project Structure
+
+```
+finance-dashboard-backend/
+│
+├── config/
+│   └── db.js                # Database connection
+│
+├── controllers/
+│   ├── userController.js   # User logic
+│   └── recordController.js # Financial logic
+│
+├── models/
+│   ├── User.js             # User schema
+│   └── Record.js           # Record schema
+│
+├── routes/
+│   ├── userRoutes.js
+│   └── recordRoutes.js
+│
+├── middleware/
+│   └── authMiddleware.js   # Role-based access control
+│
+├── .env                    # Environment variables
+├── server.js               # Entry point
+└── README.md
+```
+
+---
+
+## 🔐 User Roles
+
+| Role    | Permissions                                        |
+| ------- | -------------------------------------------------- |
+| Admin   | Full access (create, update, delete, manage users) |
+| Analyst | View records + dashboard                           |
+| Viewer  | Limited access                                     |
+
+---
+
+## 📊 Features Implemented
+
+### ✅ Core Features
+
+* User and Role Management
+* Financial Records CRUD (Create, Read, Update, Delete)
+* Record Filtering (type, category, date)
+* Dashboard Summary APIs
+* Role-Based Access Control
+* MongoDB Data Persistence
+
+### ⭐ Additional Enhancements
+
+* Input Validation
+* Category-wise Totals
+* Total Records Count
+
+---
+
+## 🔌 API Endpoints
+
+---
+
+### 👤 User APIs
+
+#### ➤ Create User
+
+```
+POST /api/users/create
+```
+
+Body:
+
+```json
+{
+  "name": "Arun",
+  "email": "arun@example.com",
+  "role": "admin"
+}
+```
+
+---
+
+#### ➤ Get All Users
+
+```
+GET /api/users
+```
+
+Header:
+
+```
+role: admin / analyst
+```
+
+---
+
+## 💰 Financial Records APIs
+
+---
+
+#### ➤ Create Record
+
+```
+POST /api/records
+```
+
+Header:
+
+```
+role: admin
+```
+
+Body:
+
+```json
+{
+  "amount": 5000,
+  "type": "income",
+  "category": "salary",
+  "date": "2026-04-03",
+  "notes": "monthly salary"
+}
+```
+
+---
+
+#### ➤ Get Records (with filtering)
+
+```
+GET /api/records
+```
+
+Examples:
+
+```
+/api/records?type=income
+/api/records?category=food
+/api/records?startDate=2026-04-01&endDate=2026-04-05
+```
+
+Header:
+
+```
+role: analyst
+```
+
+---
+
+#### ➤ Update Record
+
+```
+PUT /api/records/:id
+```
+
+Header:
+
+```
+role: admin
+```
+
+---
+
+#### ➤ Delete Record
+
+```
+DELETE /api/records/:id
+```
+
+Header:
+
+```
+role: admin
+```
+
+---
+
+## 📈 Dashboard APIs
+
+---
+
+#### ➤ Summary API
+
+```
+GET /api/records/summary
+```
+
+Header:
+
+```
+role: analyst
+```
+
+Response:
+
+```json
+{
+  "totalIncome": 8000,
+  "totalExpense": 2000,
+  "balance": 6000,
+  "totalRecords": 3,
+  "categoryTotals": {
+    "salary": 5000,
+    "food": 2000,
+    "freelance": 3000
+  }
+}
+```
+
+---
+
+## 🔍 Filtering Supported
+
+* By type (income / expense)
+* By category
+* By date range
+* Combined filters
+
+---
+
+## 🔐 Access Control
+
+Role-based access is implemented using middleware:
+
+* Admin → Full access
+* Analyst → Read + summary
+* Viewer → Limited access
+
+---
+
+## ⚠️ Validation
+
+Input validation ensures required fields are present:
+
+* amount
+* type
+* category
+* date
+
+Returns error if missing.
+
+---
+
+## ▶️ How to Run Project
+
+### 1️⃣ Install dependencies
+
+```
+npm install
+```
+
+### 2️⃣ Add `.env` file
+
+```
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/financeDB
+```
+
+### 3️⃣ Start server
+
+```
+node server.js
+```
+
+### 4️⃣ Open API
+
+```
+http://localhost:5000
+```
+
+---
+
+## 🧪 Testing
+
+Use:
+
+* Postman
+* Thunder Client
+
+---
+
+## 📌 Optional Enhancements (Future Scope)
+
+* Authentication (JWT)
+* Pagination
+* Search functionality
+* Rate limiting
+* API documentation (Swagger)
+* Frontend dashboard (React)
+
+---
+
+## 🎯 Key Highlights
+
+* Clean architecture (MVC pattern)
+* Modular code structure
+* Scalable backend design
+* Real-world business logic implementation
+
+---
+
+## 👨‍💻 Author
+
+Arun Kumar
+
+---
+
+## 📄 Conclusion
+
+This project demonstrates a complete backend system for financial data management and analytics with role-based access control. It is designed to be scalable and easily extendable for real-world applications.
+
+---
